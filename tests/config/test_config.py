@@ -51,6 +51,16 @@ def test_default_claude_aliases_use_hosted_ultra() -> None:
         )
 
 
+def test_server_binds_loopback_by_default() -> None:
+    assert compose_settings_snapshot({}, {}).settings.host == "127.0.0.1"
+
+
+def test_server_host_can_still_be_exposed_explicitly() -> None:
+    snapshot = compose_settings_snapshot({"HOST": "0.0.0.0"}, {})
+    assert snapshot.settings.host == "0.0.0.0"
+    assert snapshot.sources["HOST"] is ConfigSource.MANAGED
+
+
 @pytest.mark.parametrize("source", [ConfigSource.MANAGED, ConfigSource.PROCESS])
 @pytest.mark.parametrize(
     "key", ["MODEL", "MODEL_FABLE", "MODEL_OPUS", "MODEL_SONNET", "MODEL_HAIKU"]

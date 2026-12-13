@@ -361,7 +361,9 @@ class Settings(BaseModel):
     )
 
     # ==================== Server ====================
-    host: NonEmptyString = Field(default="0.0.0.0", validation_alias="HOST")
+    # Loopback by default so the unauthenticated proxy is not reachable from the
+    # LAN. Set HOST=0.0.0.0 explicitly (ideally with PROXY_AUTH_ENABLED) to expose it.
+    host: NonEmptyString = Field(default="127.0.0.1", validation_alias="HOST")
     port: int = Field(default=8082, validation_alias="PORT")
     open_admin_browser: bool = Field(default=True, validation_alias="FCC_OPEN_BROWSER")
     proxy_auth_enabled: bool = Field(
